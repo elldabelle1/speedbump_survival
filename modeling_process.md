@@ -24,13 +24,16 @@ To simulate the system, I encoded the states and outputs of the system in standa
 
 $$ \dot{x} = Ax + Bu \newline y = Cx + Du $$
 
+Where A is the state matrix encoding all variables which store energy, B is the input matrix that scales the input function u ($$ F(t) $$), C encodes which outputs we want to take, and D is the feed-forward matrix. In my case, feed-forward was not included, so D is a matrix of zeroes.
+
 A standard forced mass spring damper system has a governing equation of:
 
 $$ \ddot{x} = \frac{F(t)}{m} - \frac{c}{m} \dot{x} - \frac{k}{m}x $$ 
 
 And a state equation of:
 
-$$ \dot{x} = \begin{pmatrix} \dot{x} \newline \ddot{x} \end{pmatrix} = \begin{pmatrix} 0 & 1 \newline \frac{k}{m} & \frac{c}{m} \end{pmatrix} $$
+$$ \dot{x} = \begin{pmatrix} \dot{x} \newline \ddot{x} \end{pmatrix} = 
+\begin{pmatrix} 0 & 1 \newline -\frac{k}{m} & -\frac{c}{m} \end{pmatrix} \begin{pmatrix} {x} \newline \dot{x} \end{pmatrix} +  \begin{pmatrix} 0 \newline \frac{1}{m} \end{pmatrix}$$
 
 
 
