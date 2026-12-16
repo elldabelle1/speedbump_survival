@@ -30,7 +30,7 @@ $$ \ddot{x} = \frac{F(t)}{m} - \frac{c}{m} \dot{x} - \frac{k}{m}x $$
 
 And a state equation of:
 
-$$ \dot{x} = \begin{pmatrix} \dot{x} \newline \ddot{x} \end{pmatrix} $$
+$$ \dot{x} = \begin{pmatrix} \dot{x} \newline \ddot{x} \end{pmatrix} = \begin{pmatrix} 0 & 1 \newline \frac{k}{m} & \frac{c}{m} \end{pmatrix} $$
 
 
 
