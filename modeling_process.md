@@ -22,7 +22,7 @@ While writing this model, I vaugely followed a [MacPherson](https://carbuzz.com/
 
 To simulate the system, I encoded the states and outputs of the system in standard state-space representation of form:
 
-$ \dot(x) = Ax + Bu \newline y = Cx + Du $
+$$ \dot(x) = Ax + Bu \newline y = Cx + Du $$
 
 
 
