@@ -14,7 +14,15 @@ The extrapolation of the model assumes that the inputted strut designs are trans
 
 While writing this model, I vaugely followed a [MacPherson](https://carbuzz.com/mechanics-of-macpherson-struts-design-principles-driving-comfort/) 'strut' assembly, where the damper (shock absorber) and spring are combined into a single assembly.
 
-## Governing Equations
+## Derivation
+
+### Model & Governing Equations
+
+### State Space Matrices
+
+To simulate the system, I encoded the states and outputs of the system in standard state-space representation of form:
+
+$ \dot(x) = Ax + Bu \newline y = Cx + Du $
 
 
 
