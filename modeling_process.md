@@ -25,7 +25,7 @@ To simulate the system, I encoded the states and outputs of the system in standa
 $$ \dot{x} = Ax + Bu$$
 $$ y = Cx + Du $$
 
-Where A is the state matrix encoding all variables which store energy, B is the input matrix that scales the input function u ( $$ F(t) $$ ), C encodes which outputs we want to take, and D is the feed-forward matrix. In my case, feed-forward was not included, so D is a matrix of zeroes.
+Where A is the state matrix encoding all variables which store energy, B is the input matrix that scales the input function u (F(t)), C encodes which outputs we want to take, and D is the feed-forward matrix. In my case, feed-forward was not included, so D is a matrix of zeroes.
 
 A standard forced mass spring damper system has a governing equation of:
 
@@ -36,7 +36,37 @@ And a state equation of:
 $$ \dot{x} = \begin{pmatrix} \dot{x} \newline \ddot{x} \end{pmatrix} = 
 \begin{pmatrix} 0 & 1 \newline -\frac{k}{m} & -\frac{c}{m} \end{pmatrix} \begin{pmatrix} {x} \newline \dot{x} \end{pmatrix} +  \begin{pmatrix} 0 \newline \frac{1}{m} \end{pmatrix}$$
 
+Our coupled mass spring damper has the same form, but instead of scalar values, we can represent m, k, and c as matrices (derived from the expanded governing equations).
 
+$$ M =  \begin{pmatrix} -m_s & 0 \newline 0 & m_u \end{pmatrix} $$
+$$ K =  \begin{pmatrix} -k_s & k_s \newline k_s -(k_s + k_t) \end{pmatrix} $$
+$$ C  = \begin{pmatrix} -c_s & c_s \newline c_s -(c_s + c_t) \end{pmatrix} $$
+
+Our state vector expands to include all 4 states:
+
+$$ z(t) =  \begin{pmatrix} x_s \newline x_u \newline \dot{x_s} \newline \dot(x_u) \end{pmatrix}$$
+
+From the state matrices we can define system matrix A as:
+
+A = \begin{pmatrix} 0 & 1 \newline -\frac{K}{M} & -\frac{C}{M} \end{pmatrix}
+
+The B matrix is a combination of my disturbance matrix, d:
+
+$$ d = \begin{pmatrix} 0 \newline k_t \end{pmatrix} $$
+
+Accounting for the unmeasured disturbance to the output caused by k_t, and the base output matrix:
+
+$$ \begin{pmatrix} 0 \newline \frac{1}{m} \end{pmatrix}$$
+
+The dimensions are padded out with 4 zeroes at the top and two ones on the left side of the bottom half to give us:
+
+$$ B =  \begin{pmatrix} 0 & 0 \newline 0 & 0 \newline \1 & 0 \newline 1 & M \ d \end{pmatrix}$$
+
+Output matrix C needs to collect the displacements of both masses (velocity is not important for this application) while encoding their opposition to each other, therefore:
+
+$$ C =  \begin{pmatrix} 1 & -1 & 0 & 0 \end{pmatrix} $$
+
+This system does not include feed-forward, so the feed-forward matrix D = 0.
 
 ## Simulation
 
