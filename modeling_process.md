@@ -26,7 +26,7 @@ $$ \dot{x} = Ax + Bu \newline y = Cx + Du $$
 
 A standard forced mass spring damper system has a governing equation of:
 
-$$ \ddot{x} = \frac{F(t)]{m} - \frac{c}{m} \dot{x} - \frac{k]{m}x$$ 
+$$ \ddot{x} = \frac{F(t)]{m} - \frac{c}{m} \dot{x} - \frac{k]{m}x $$ 
 
 And a state equation of:
 
