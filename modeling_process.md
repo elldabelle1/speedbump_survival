@@ -20,11 +20,17 @@ While writing this model, I vaugely followed a [MacPherson](https://carbuzz.com/
 
 ### State Space Matrices
 
-To simulate the system, I encoded the states and outputs of the system in standard state-space representation of form:
+To simulate the system, I encoded the states and outputs of the system in standard state space representation of form:
 
-$$ \dot(x) = Ax + Bu \newline y = Cx + Du $$
+$$ \dot{x} = Ax + Bu \newline y = Cx + Du $$
 
+A standard forced mass spring damper system has a governing equation of:
 
+$$ \ddot{x} = \frac{F(t)]{m} - \frac{c}{m} \dot{x} - \frac{k]{m}x$$ 
+
+And a state equation of:
+
+$$ \dot{x} = \begin{pmatrix} \dot{x} & \ddot{x} \end{pmatrix} $$
 
 
 
