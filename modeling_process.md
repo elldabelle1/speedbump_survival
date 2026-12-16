@@ -60,7 +60,9 @@ $$ \begin{pmatrix} 0 \newline \frac{1}{m} \end{pmatrix}$$
 
 The dimensions are padded out with 4 zeroes at the top and two ones on the left side of the bottom half to give us:
 
-$$ B =  \begin{pmatrix} 0 & 0 \newline 0 & 0 \newline \1 & 0 \newline 1 & M \ d \end{pmatrix}$$
+$$ B =  \begin{pmatrix} 0 & 0 \newline 0 & 0 \newline 1 & 0 \newline 1 & M \\ d \end{pmatrix}$$
+
+Padded, his matrix is of proper size to add with the product produced by matrix A.
 
 Output matrix C needs to collect the displacements of both masses (velocity is not important for this application) while encoding their opposition to each other, therefore:
 
