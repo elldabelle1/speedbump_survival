@@ -20,7 +20,7 @@ While writing this model, I vaugely assumed a [MacPherson](https://carbuzz.com/m
 
 ### Model & Governing Equations
 
-![Full quarter car nodel diagram]{/./system_diagramqea3final.png}
+![Full quarter car nodel diagram]{https://github.com/elldabelle1/speedbump_survival/blob/7141c4706d0fd2abac6983938def34c64f48b6e4/system_diagramqea3final.png}
 
 ### State Space Matrices
 
