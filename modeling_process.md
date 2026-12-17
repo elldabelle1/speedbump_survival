@@ -14,11 +14,13 @@ The quarter car model assumes that all suspension and mass is uniform. This is n
 
 The extrapolation of the model assumes that the inputted strut designs are transferable via the spring response and the vehicle does not use active suspension (computerized suspension response to strut deflection for a smoother ride). This means that this model is unreasonably inaccurate on models of car that have non-linear deflection response, and should only be used for cars that have non-adjusting
 
-While writing this model, I vaugely followed a [MacPherson](https://carbuzz.com/mechanics-of-macpherson-struts-design-principles-driving-comfort/) 'strut' assembly, where the damper (shock absorber) and spring are combined into a single assembly.
+While writing this model, I vaugely assumed a [MacPherson](https://carbuzz.com/mechanics-of-macpherson-struts-design-principles-driving-comfort/) 'strut' assembly, where the damper (shock absorber) and spring are combined into a single assembly.
 
 ## Derivation
 
 ### Model & Governing Equations
+
+![Full quarter car nodel diagram]{system_diagramqea3final.png}
 
 ### State Space Matrices
 
