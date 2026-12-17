@@ -1,5 +1,7 @@
 ---
 title: Modeling
+layout: page
+math: true
 ---
 
 # Modeling & Simulation
