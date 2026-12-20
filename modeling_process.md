@@ -43,8 +43,8 @@ $$ \dot{x} = \begin{pmatrix} \dot{x} \newline \ddot{x} \end{pmatrix} =
 Our coupled mass spring damper has the same form, but instead of scalar values, we can represent m, k, and c as matrices (derived from the expanded governing equations).
 
 $$ M =  \begin{pmatrix} m_s & 0 \newline 0 & m_u \end{pmatrix} $$
-$$ K =  \begin{pmatrix} -k_s \  & k_s \newline k_s -(k_s + k_t) \end{pmatrix} $$
-$$ C  = \begin{pmatrix} -c_s \  & c_s \newline c_s -(c_s + c_t) \end{pmatrix} $$
+$$ K =  \begin{pmatrix} -k_s & k_s \newline k_s & -(k_s + k_t) \end{pmatrix} $$
+$$ C  = \begin{pmatrix} -c_s & c_s \newline c_s & -(c_s + c_t) \end{pmatrix} $$
 
 Our state vector expands to include all 4 states:
 
