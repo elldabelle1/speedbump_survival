@@ -76,13 +76,12 @@ This system does not include feed-forward, so the feed-forward matrix D = 0.
 
 ## Simulation
 
-## Verification and Validation
 
-### Verification
+In the interest of not breaking traffic laws, I neglected to use my own car for simulation validation. I instead had to settle for watching someone else break traffic laws. An automotive channel on YouTube called @Warped, takes slow-motion videos in which he goes over different kinds of speed bumps at slower and faster speeds in a beat-up car; to roughly validate the results of my model, I found the model of the car that he uses in his videos, estimated the masses and spring constants of his car, tires, and suspension, and plugged the specs into my own model. In his videos, I could see that his suspension deflection had significantly reduced at ~80mph, which I expected to hold true for my model. I used [this video{https://www.youtube.com/watch?v=1lV-2gGIYmw} as reference, specifically the chapter about "Testing suspension killers."
 
-(parameter sweeps)
+From the general brand of his car (Mercedez-Benz), the shape of the car, and a tire pressure guide briefly flashed in one of his videos, I pinpointed his model as a [2001 Mercedez-Benz E320]{https://www.carspecs.us/cars/2001/mercedes-benz/e320/10228#make=mercedes-benz&year=2000-2026}. This car has a curb weight of 3,823 lbs. The doors on his car have been removed, which subtracts [~27kg per door]{https://usedparts.mercedes-benz.com/en/Part-type/Body-and-detachable-parts/Doors/Rear-right-door/Right-rear-door-oxid-464.html}. This gives us a car weight of 1626kg, including all tires. The tires for a standard E320 are [215/55R16]{https://www.wheel-size.com/size/mercedes/e-class/2001/#trim-br210-1996-2003-e-320--221-426}, making them mid-sized sedan tires likely weighing in at [~11kg]{https://www.apollotyres.com/en-in/stories/blogs/tyre-guides/how-much-does-a-tyre-weigh/}. 
 
-### Validation
+With the tire weights and overall weight, we can estimate our overall car mass without tire inclusion. The driver is a reasonably tall adult male of average weight, so I estimated he weighed around 90kg (added to our car mass)
 
-
-In the interest of not breaking traffic laws, I neglected to use my own car for validation. I instead had to settle for watching someone else break traffic laws. An automotive channel on YouTube called @Warped, takes slow-motion videos in which he goes over different kinds of speed bumps at slower and faster speeds in a beat-up car; to roughly validate the results of my model, I found the model of the car that he uses in his videos, estimated the masses and spring constants of his car, tires, and suspension, and plugged the specs into my own model.
+$$ m_s = 1672kg$$
+$$ m_t = 11kg $$
