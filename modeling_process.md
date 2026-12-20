@@ -1,7 +1,7 @@
 ---
 title: Modeling
 layout: page
-math: true
+mathjax: true
 ---
 
 # Modeling & Simulation
