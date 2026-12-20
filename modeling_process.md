@@ -42,9 +42,9 @@ $$ \dot{x} = \begin{pmatrix} \dot{x} \newline \ddot{x} \end{pmatrix} =
 
 Our coupled mass spring damper has the same form, but instead of scalar values, we can represent m, k, and c as matrices (derived from the expanded governing equations).
 
-$$ M =  \begin{pmatrix} -m_s & 0 \newline 0 & m_u \end{pmatrix} $$
-$$ K =  \begin{pmatrix} -k_s & k_s \newline k_s -(k_s + k_t) \end{pmatrix} $$
-$$ C  = \begin{pmatrix} -c_s & c_s \newline c_s -(c_s + c_t) \end{pmatrix} $$
+$$ M =  \begin{pmatrix} m_s & 0 \newline 0 & m_u \end{pmatrix} $$
+$$ K =  \begin{pmatrix} -k_s \hspace(1cm) & k_s \newline k_s -(k_s + k_t) \end{pmatrix} $$
+$$ C  = \begin{pmatrix} -c_s \hspace(1cm) & c_s \newline c_s -(c_s + c_t) \end{pmatrix} $$
 
 Our state vector expands to include all 4 states:
 
@@ -52,7 +52,7 @@ $$ z(t) =  \begin{pmatrix} x_s \newline x_u \newline \dot{x_s} \newline \dot(x_u
 
 From the state matrices we can define system matrix A as:
 
-A = \begin{pmatrix} 0 & 1 \newline -\frac{K}{M} & -\frac{C}{M} \end{pmatrix}
+$$ A = \begin{pmatrix} 0 & 1 \newline -\frac{K}{M} & -\frac{C}{M} \end{pmatrix} $$
 
 The B matrix is a combination of my disturbance matrix, d:
 
