@@ -28,8 +28,8 @@ To derive my governing equations, I broke the wheel suspension assembly down int
 
 After creating a free body diagram of the system forces, I used Newton's Second Law (F = ma) to arrange the forces on the sprung mass (the car) and the unsprung mass (the tire) into two coupled second order ODEs.
 
-$$ \ddot(x)_s = -k_s(x_s - x_t) - c_s(\dot{x}_s - \dot{x}_t) $$
-$$ \ddot(x)_t = -k_t(x_t - y(t)) - c_t(\dot{x}_s - \dot{y}_(t)) - (-k_s(x_s - x_t) - c_s(\dot{x}_s - \dot{x}_t)) $$ 
+$$ \ddot{x}_s = -k_s(x_s - x_t) - c_s(\dot{x}_s - \dot{x}_t) $$
+$$ \ddot{x}_t = -k_t(x_t - y(t)) - c_t(\dot{x}_s - \dot{y}(t)) - (-k_s(x_s - x_t) - c_s(\dot{x}_s - \dot{x}_t)) $$ 
 
 ### State Space Matrices
 
