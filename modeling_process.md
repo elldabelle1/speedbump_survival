@@ -1,4 +1,4 @@
----
+<img width="2200" height="1238" alt="image" src="https://github.com/user-attachments/assets/c2f55245-d0ba-4a5b-b275-f5973d9fcea9" />---
 title: Modeling
 layout: page
 math: true
@@ -105,3 +105,8 @@ This gives us damping coefficients of:
 
 $$c_s = 1321 \frac{Ns}{m}$$
 $$c_t = 67.7 \frac{Ns}{m}$$
+
+Since @Warped is famously from Chicago and the chapter of his video I am focusing on involves him running over what appears to be a standard rubber residential speedbump, I found the [City of Chicago Speedbump Specifications](https://www.google.com/url?sa=i&source=web&rct=j&url=https://www.chicago.gov/content/dam/city/depts/dps/ContractAdministration/Specs/2013/Spec101202.pdf&ved=2ahUKEwjS5YzesuGYAxWJY0EAHcqqPbMQzM0VeggIAggBCBgQAg&opi=89978449&cd&psig=AOvVaw2FchBpxrpV3WhL3nl6En7C&ust=1797835890267000), which cap residential speed bump thickness at around 3in.
+
+$$h = .0762m$$
+
