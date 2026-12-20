@@ -104,4 +104,4 @@ I used a damping constant of .02 due to [accuracy improvements](https://asmedigi
 This gives us damping coefficients of:
 
 $$c_s = 1321 \frac{Ns}{m}$$
-$$c_t = 67.7 \frac{Ns}{m}
+$$c_t = 67.7 \frac{Ns}{m}$$
