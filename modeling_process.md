@@ -1,4 +1,4 @@
-<img width="2200" height="1238" alt="image" src="https://github.com/user-attachments/assets/c2f55245-d0ba-4a5b-b275-f5973d9fcea9" />---
+---
 title: Modeling
 layout: page
 math: true
