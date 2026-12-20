@@ -48,7 +48,7 @@ $$ C  = \begin{pmatrix} -c_s & c_s \newline c_s & -(c_s + c_t) \end{pmatrix} $$
 
 Our state vector expands to include all 4 states:
 
-$$ z(t) =  \begin{pmatrix} x_s \newline x_u \newline \dot{x_s} \newline \dot{x_u} \end{pmatrix}$$
+$$ z(t) =  \begin{pmatrix} x_s \newline x_u \newline \dot{x}_s \newline \dot{x}_u \end{pmatrix}$$
 
 From the state matrices we can define system matrix A as:
 
