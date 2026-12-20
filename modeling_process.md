@@ -20,7 +20,7 @@ While writing this model, I vaugely assumed a [MacPherson](https://carbuzz.com/m
 
 ### Model & Governing Equations
 
-![Full quarter car nodel diagram](https://github.com/elldabelle1/speedbump_survival/blob/7141c4706d0fd2abac6983938def34c64f48b6e4/system_diagramqea3final.png)
+![Full quarter car model diagram](https://github.com/elldabelle1/speedbump_survival/blob/7141c4706d0fd2abac6983938def34c64f48b6e4/system_diagramqea3final.png)
 
 To derive my governing equations, I broke the wheel suspension assembly down into two coupled mass-spring-dampers. The tire mass-spring-damper is forced by the speed bump, represented by a sinusoidal y(t). The suspension mass-spring-damper responds to the motion of the tire mass-spring-damper relative to the road.
 
