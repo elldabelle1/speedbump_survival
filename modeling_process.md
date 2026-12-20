@@ -22,6 +22,15 @@ While writing this model, I vaugely assumed a [MacPherson](https://carbuzz.com/m
 
 ![Full quarter car nodel diagram](https://github.com/elldabelle1/speedbump_survival/blob/7141c4706d0fd2abac6983938def34c64f48b6e4/system_diagramqea3final.png)
 
+To derive my governing equations, I broke the wheel suspension assembly down into two coupled mass-spring-dampers. The tire mass-spring-damper is forced by the speed bump, represented by a sinusoidal y(t). The suspension mass-spring-damper responds to the motion of the tire mass-spring-damper relative to the road.
+
+![Full quarter car free body diagram](https://github.com/elldabelle1/speedbump_survival/blob/254f489431f4e23ee4d54e189886ea2fb9f59506/quarter_car_freebody.png)
+
+After creating a free body diagram of the system forces, I used Newton's Second Law (F = ma) to arrange the forces on the sprung mass (the car) and the unsprung mass (the tire) into two coupled second order ODEs.
+
+$$ \ddot(x)_s = -k_s(x_s - x_t) - c_s(\dot{x}_s - \dot{x}_t) $$
+$$ \ddot(x)_t = -k_t(x_t - y(t)) - c_t(\dot{x}_s - \dot{y}_(t)) - (-k_s(x_s - x_t) - c_s(\dot{x}_s - \dot{x}_t)) $$ 
+
 ### State Space Matrices
 
 To simulate the system, I encoded the states and outputs of the system in standard state space representation of form:
@@ -81,7 +90,7 @@ In the interest of not breaking traffic laws, I neglected to use my own car for 
 
 From the general brand of his car (Mercedez-Benz), the shape of the car, and a tire pressure guide briefly flashed in one of his videos, I pinpointed his model as a [2001 Mercedez-Benz E320](https://www.carspecs.us/cars/2001/mercedes-benz/e320/10228#make=mercedes-benz&year=2000-20260). This car does not have active suspension and is in possession of a linear suspension system, so my model by specs should work for it fine.
 
-
+![E32P W210 suspension diagram](https://github.com/elldabelle1/speedbump_survival/blob/254f489431f4e23ee4d54e189886ea2fb9f59506/2001mercedesbenze320_frontsuspension.png)
 
 This car has a curb weight of 3,823 lbs. The doors on his car have been removed, which subtracts [~27kg per door](https://usedparts.mercedes-benz.com/en/Part-type/Body-and-detachable-parts/Doors/Rear-right-door/Right-rear-door-oxid-464.html). This gives us a car weight of 1626kg, including all tires. The tires for a standard E320 are [215/55R16](https://www.wheel-size.com/size/mercedes/e-class/2001/#trim-br210-1996-2003-e-320--221-426), making them mid-sized sedan tires likely weighing in at [~11kg](https://www.apollotyres.com/en-in/stories/blogs/tyre-guides/how-much-does-a-tyre-weigh/). 
 
@@ -99,7 +108,7 @@ The 2001 Mercedez-Benx E320 W210 uses a double-wishbone (A-arm) front suspension
 
 $$ c_t = 2\zeta \sqrt{mk} $$
 
-I used a damping constant of .02 due to [accuracy improvements](https://asmedigitalcollection.asme.org/dynamicsystems/article-abstract/113/1/134/394937/The-Influence-of-Tire-Damping-in-Quarter-Car?redirectedFrom=fulltext) in quarter car models.
+I used a tire damping constant of .02 due to [accuracy improvements](https://asmedigitalcollection.asme.org/dynamicsystems/article-abstract/113/1/134/394937/The-Influence-of-Tire-Damping-in-Quarter-Car?redirectedFrom=fulltext) in quarter car models.
 
 This gives us damping coefficients of:
 
