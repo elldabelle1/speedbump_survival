@@ -1,5 +1,6 @@
 ---
 layout: home
+title: About
 ---
 
 Common sense dictates that the faster you go over a speed bump, the more you destroy your suspension and break your neck on the roof of your car. Math says something different. A common forced mass-spring-damper ODE decreases in amplitude as the forcing increases in frequency; when that principle is applied to a quarter car model, I hypothesized that the same principle of increased frequency would hold true for increased speed. Proved correct by real life testing (not by me!) and preliminary models, I validated that initial assumption and provided additional analysis on the scope of the deflection reduction effect.
