@@ -33,6 +33,17 @@ $$ m_s\ddot{x}_s = -k_s(x_s - x_t) - c_s(\dot{x}_s - \dot{x}_t) $$
 $$ m_u\ddot{x}_t = -k_t(x_t - y(t)) - c_t(\dot{x}_s - \dot{y}(t)) - (-k_s(x_s - x_t) - c_s(\dot{x}_s - \dot{x}_t)) $$ 
 </div>
 
+The speedbump representation is a sine wave of the form:
+
+$$ y(t) = Asin( \omega t) $$
+
+Where omega represents the angular velocity. For the purposes of my model (focused on accuracy of changes in deflection as speed is added or subtracted), I choice represent the angular velocity as the angular velocity of the wheel (derived from the linear velocity of the car) and A as the height of the speed bump.
+
+The angular velocity is two times pi times the rotational speed, or rotational frequency. The rotational frequency is the linear speed divided by half a revolution times the wheel diameter.
+
+$$ f = \frac{v}{pi d} $$
+$$ \omega = 2 pi (\frac{v}{pi d}) $$
+
 ### State Space Matrices
 
 To simulate the system, I encoded the states and outputs of the system in standard state space representation of form:
@@ -124,5 +135,7 @@ $$h = .0762m$$
 
 ### Computer Simulation
 
-Using the listed parameter values, I first used my state-space model in MATLAB to generate three plots of the car's response to motion at differing speeds; one at 10mph, one at 60mph, and one at 120mph.
+Using the listed parameter values, I first used my state-space model in MATLAB to generate three plots of the car's response to motion at differing speeds; one at 10mph, one at 60mph, and one at 120mph. In the 10mph graph, we will see a behavior of the model which will become relevant in our parameter sweeps; the 'direct-following' phase of the car/speed bump interaction, since the deflection is measured relative to the ground, leads to a "higher response" than the quicker speeds.
+
+
 
