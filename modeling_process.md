@@ -61,6 +61,12 @@ $$ \dot{x}_t = v_t $$
 $$ \dot{v}_s = \frac{1}{m_s}(-k_sx_s + k_sx_t - c_sv_s + c_sv_t$$
 $$ \dot{v}_t = \frac{1}{m_t}(-k_tx_t + k_ty(t) - c_tv_t + c_t\dot{y}(t)) $$
 
+Plotted in MATLAB, the phase portaits of the individual masses look like this:
+
+![phase plots](phase_plots.jpg)
+
+Both are a variation on a stable spiral, decaying smaller and smaller over time. The coupling causes initial jaggedness as the masses affect one another's motion, but that jaggedness smooths out over time as the system motion decays.
+
 ### State Space Matrices
 
 To simulate the system, I encoded the states and outputs of the system in standard state space representation of form:
