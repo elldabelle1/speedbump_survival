@@ -3,15 +3,95 @@ title: test
 layout: page
 ---
 
-<!DOCTYPE html>
-<html>
-<head>
-<title>MathJax TeX Test Page</title>
-<script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js">
-</script>
-</head>
-<body>
-When \(a \ne 0\), there are two solutions to \(ax^2 + bx + c = 0\) and they are
-$$x = {-b \pm \sqrt{b^2-4ac} \over 2a}.$$
-</body>
-</html>
+<h1 id="modeling-simulation">Modeling &amp; Simulation</h1>
+<p>My model focuses on the change in deflection as a response to changes in car speed and speed bump height. I used a state space simulation of ODEs representing my system in response to a function that encodes speed and speed bump height to create a script that solves the speed at which suspension deflection is reduced by 30%. My model of the tire-suspension system is a quarter car model, commonly used to analyse car suspension systems.</p>
+<h2 id="assumptions">Assumptions</h2>
+<p>The quarter car model assumes that all suspension and mass is uniform. This is not true in real life- mass is distributed unevenly across the car and the front and back suspension have different orientation and design. It also assumes that the strut (spring and damper assembly) is vertical and directly attached to the wheel. These assumptions are still reasonable because the exact displacement of the car is less important to my model than how the deflection response changes with speed.</p>
+<p>The extrapolation of the model assumes that the inputted strut designs are transferable via the spring response and the vehicle does not use active suspension (computerized suspension response to strut deflection for a smoother ride). This means that this model is unreasonably inaccurate on models of car that have non-linear deflection response, and should only be used for cars that have non-adjusting</p>
+<p>While writing this model, I vaugely assumed a <a href="https://carbuzz.com/mechanics-of-macpherson-struts-design-principles-driving-comfort/">MacPherson</a> &#39;strut&#39; assembly, where the damper (shock absorber) and spring are combined into a single assembly.</p>
+<h2 id="derivation">Derivation</h2>
+<h3 id="model-governing-equations">Model &amp; Governing Equations</h3>
+<p><img src="system_diagramqea3final.png" alt="Full quarter car model diagram"></p>
+<p>To derive my governing equations, I broke the wheel suspension assembly down into two coupled mass-spring-dampers. The tire assembly mass-spring-damper, with the spring and damper representing the elastic reaction of the tire tread, is forced by the speed bump, represented by a sinusoidal impulse y(t). The suspension mass-spring-damper, with the spring and damper representing the &#39;shock&#39; illustrated in the MacPherson example, responds to the motion of the tire mass-spring-damper relative to the road.</p>
+<p><img src="quarter_car_freebody.png" alt="Full quarter car free body diagram"></p>
+<p>After creating a free body diagram of the system forces, I used Newton&#39;s Second Law (F = ma) to arrange the forces on the sprung mass (the car) and the unsprung mass (the tire) into two coupled second order ODEs.</p>
+<p>$$ m_s\ddot{x}_s = -k_s(x_s - x_t) - c_s(\dot{x}_s - \dot{x}_t) $$
+$$ m_u\ddot{x}_t = -k_t(x_t - y(t)) - c_t(\dot{x}_s - \dot{y}(t)) - (-k_s(x_s - x_t) - c_s(\dot{x}_s - \dot{x}_t)) $$ </p>
+<p>The forces are derived from equations for the known component forces- spring force and damping force are spring constant times displacement and damping constant times velocity difference respectively. The spring and damping force for the unsprung mass are based on the motion and position of y(t), while the spring and damping force of the sprung mass are based on the motion and position of the unsprung mass. Self-weight and resting length of the springs and masses can be neglected because they could potentially be replaced by an offset to the function&#39;s raw output. </p>
+<p>The forces of the sprung weight affect the unsprung weight and not vice versa because the tire spring does not directly act on the sprung mass, while the suspension spring does directly act on the unsprung mass. Despite not being an encoded parameter, the motion of the tire affects the motion of the suspension through the coupling in the displacement terms of the damping and spring forces.</p>
+<p>The speed bump is encoded a sine wave of the form:</p>
+<p>$$ y(t) = Asin( \omega t) $$</p>
+<p>Where omega represents the angular velocity. For the purposes of my model (focused on accuracy of changes in deflection as speed is added or subtracted), I choice represent the angular velocity as the angular velocity of the wheel (derived from the linear velocity of the car) and A as the height of the speed bump.</p>
+<p>The angular velocity is two times pi times the rotational speed, or rotational frequency. The rotational frequency is the linear speed divided by half a revolution times the wheel diameter.</p>
+<p>$$ f = \frac{v}{\pi d} $$
+$$ \omega = 2 \pi (\frac{v}{\pi d}) $$</p>
+<p>In simulation, the disturbance y(t) is cut off to zero on either side of a single pulse of this function, creating an impulse for the state space simulation of my governing equations to respond to.</p>
+<p>In order to better understand my governing equations, I plotted them in the phase plane. First, I converted them to a system of four first order ODEs:</p>
+<p>$$ \dot{x}_s = v_s $$
+$$ \dot{v}_s = \frac{1}{m_s}(-k_sx_s + k_sx_t - c_s\dot{x}_s + c_s\dot{x}_t $$</p>
+<p>$$ \dot{x}_t = v_t $$
+$$ \dot{v}_t = \frac{1}{m_t}(-k_tx_t + k_ty(t) - c_t\dot{x}_t + c_t\dot{y}(t)) $$</p>
+<p>$$ \dot{x}_s = v_s $$
+$$ \dot{x}_t = v_t $$
+$$ \dot{v}_s = \frac{1}{m_s}(-k_sx_s + k_sx_t - c_sv_s + c_sv_t$$
+$$ \dot{v}_t = \frac{1}{m_t}(-k_tx_t + k_ty(t) - c_tv_t + c_t\dot{y}(t)) $$</p>
+<p>Plotted in MATLAB, the phase portaits of the individual masses look like this:</p>
+<p><img src="phase_plots.jpg" alt="phase plots"></p>
+<p>Both are a variation on a stable spiral, decaying smaller and smaller over time. The coupling causes initial jaggedness as the masses affect one another&#39;s motion, but that jaggedness smooths out over time as the system motion decays.</p>
+<h3 id="state-space-matrices">State Space Matrices</h3>
+<p>To simulate the system, I encoded the states and outputs of the system in standard state space representation of form:</p>
+<p>$$ \dot{x} = Ax + Bu$$
+$$ y = Cx + Du $$</p>
+<p>Where A is the state matrix encoding all variables which store energy, B is the input matrix that scales the input function F(t), C encodes which outputs we want to take, and D is the feed-forward matrix. In my case, feed-forward was not included, so D is a matrix of zeroes.</p>
+<p>A standard forced mass spring damper system has a governing equation of:</p>
+<p>$$ \ddot{x} = \frac{F(t)}{m} - \frac{c}{m} \dot{x} - \frac{k}{m}x $$ </p>
+<p>And a state equation of:</p>
+<p>$$ \dot{x} = \begin{pmatrix} \dot{x} \newline \ddot{x} \end{pmatrix} = 
+\begin{pmatrix} 0 &amp; 1 \newline -\frac{k}{m} &amp; -\frac{c}{m} \end{pmatrix} \begin{pmatrix} {x} \newline \dot{x} \end{pmatrix} +  \begin{pmatrix} 0 \newline \frac{1}{m} \end{pmatrix}$$</p>
+<p>Our coupled mass spring damper has the same form, but instead of scalar values, we can represent m, k, and c as matrices (derived from the expanded governing equations).</p>
+<p>$$ M =  \begin{pmatrix} m_s &amp; 0 \newline 0 &amp; m_u \end{pmatrix} $$
+$$ K =  \begin{pmatrix} -k_s &amp; k_s \newline k_s &amp; -(k_s + k_t) \end{pmatrix} $$
+$$ C  = \begin{pmatrix} -c_s &amp; c_s \newline c_s &amp; -(c_s + c_t) \end{pmatrix} $$</p>
+<p>Our state vector expands to include all 4 states:</p>
+<p>$$ z(t) =  \begin{pmatrix} x_s \newline x_u \newline \dot{x}_s \newline \dot{x}_u \end{pmatrix}$$</p>
+<p>From the state matrices we can define system matrix A as:</p>
+<p>$$ A = \begin{pmatrix} 0 &amp; 1 \newline -\frac{K}{M} &amp; -\frac{C}{M} \end{pmatrix} $$</p>
+<p>The B matrix is a combination of my disturbance matrix, d:</p>
+<p>$$ d = \begin{pmatrix} 0 \newline k_t \end{pmatrix} $$</p>
+<p>Accounting for the unmeasured disturbance to the output caused by k_t, and the base output matrix:</p>
+<p>$$ \begin{pmatrix} 0 \newline \frac{1}{m} \end{pmatrix}$$</p>
+<p>The dimensions are padded out with 4 zeroes at the top and two ones on the left side of the bottom half to give us:</p>
+<p>$$ B =  \begin{pmatrix} 0 &amp; 0 \newline 0 &amp; 0 \newline 1 &amp; 0 \newline 1 &amp; M \backslash d \end{pmatrix}$$</p>
+<p>Padded, this matrix is of proper size to add with the product produced by matrix A.</p>
+<p>Output matrix C needs to collect the displacements of both masses (velocity is not important for this application) while encoding their opposition to each other, therefore:</p>
+<p>$$ C =  \begin{pmatrix} 1 &amp; -1 &amp; 0 &amp; 0 \end{pmatrix} $$</p>
+<p>This system does not include feed-forward, so the feed-forward matrix D = 0.</p>
+<h2 id="simulation">Simulation</h2>
+<h3 id="set-up-parameters">Set-up &amp; Parameters</h3>
+<p>In the interest of not breaking traffic laws, I neglected to use my own car for simulation validation. I instead had to settle for watching someone else break traffic laws. An automotive channel on YouTube called @Warped, takes slow-motion videos in which he goes over different kinds of speed bumps at slower and faster speeds in a beat-up car; to roughly validate the results of my model, I found the model of the car that he uses in his videos, estimated the masses and spring constants of his car, tires, and suspension, and plugged the specs into my own model. In his videos, I could see that his suspension deflection had significantly reduced at ~80mph, which I expected to hold true for my model. I used <a href="https://www.youtube.com/watch?v=1lV-2gGIYmw">this video</a> as reference, specifically the chapter about &quot;Testing suspension killers.&quot;</p>
+<p>From the general brand of his car (Mercedez-Benz), the shape of the car, and a tire pressure guide briefly flashed in one of his videos, I pinpointed his model as a <a href="https://www.carspecs.us/cars/2001/mercedes-benz/e320/10228#make=mercedes-benz&amp;year=2000-20260">2001 Mercedez-Benz E320</a>. This car does not have active suspension and is in possession of a linear suspension system, so my model by specs should work for it fine.</p>
+<p><img src="2001mercedesbenze320_frontsuspension.png" alt="E32P W210 suspension diagram"></p>
+<p>This car has a curb weight of 3,823 lbs. The doors on his car have been removed, which subtracts <a href="https://usedparts.mercedes-benz.com/en/Part-type/Body-and-detachable-parts/Doors/Rear-right-door/Right-rear-door-oxid-464.html">~27kg per door</a>. This gives us a car weight of 1626kg, including all tire assemblies. The tires for a standard E320 are <a href="https://www.wheel-size.com/size/mercedes/e-class/2001/#trim-br210-1996-2003-e-320--221-426">215/55R16</a>, making them mid-sized sedan tires likely weighing in at <a href="https://www.apollotyres.com/en-in/stories/blogs/tyre-guides/how-much-does-a-tyre-weigh/">~11kg</a>. The standard E320 rims weigh <a href="https://forums.mercedesclub.org.uk/index.php?threads/weight-of-alloy-wheels.56448/">~10kg</a>, the standard sway bar weighs <a href="https://www.pelicanparts.com/More_Info/HR72724.htm?pn=HR-72724">~35lbs,</a> (~16kg, divided between two tires 8kg), and the standard control arm weighs <a href="https://www.onlineautomotive.co.uk/mercedes-benz/e320/3.2l/steering-and-suspension/wishbones/nk/nk5013338">~5kg</a>, giving me a tire assembly of 34kg.</p>
+<p>With the tire weights and overall weight, we can estimate our overall car mass without tire inclusion. The driver is a reasonably tall adult male of average weight, so I estimated he weighed around 90kg (added to our car mass)</p>
+<p>$$ m_s = 1580kg$$
+$$ m_t = 34kg $$</p>
+<p>For the coil spring constant, I used the higher end of a generalized spring constant estimate for midsize sedans, putting it at <a href="https://www.bestsprings.cn/news/knowledge/spring-constant-of-a-car-suspension-definition-formula-and-selection.html">~45N/mm</a> or ~45,000 N/m. For the tire stiffness I used the vertical stiffness of 215/45R16 (one size smaller than recommended size because more concrete numbers were available) pumped to 200kPa (I assumed a lower tire pressure based on the give visible in the video), <a href="https://www.researchgate.net/publication/335380981_Robust_Optimization_of_Road_Vehicle_Suspension_Considering_the_Variation_of_Tire_Vertical_Stiffness/figures">260949N/m</a></p>
+<p>$$ k_s = 45000 \frac{N}{m}$$
+$$ k_t = 260949 \frac{N}{m}$$</p>
+<p>The 2001 Mercedez-Benx E320 W210 uses a double-wishbone (A-arm) front suspension, for which a typical front damping coefficient is <a href="https://www.google.com/url?sa=i&amp;source=web&amp;rct=j&amp;url=https://www.ijcrt.org/papers/IJCRT2502631.pdf&amp;ved=2ahUKEwjVlL-pruGYAxV5T0EAHdFWNCYQzM0VeggIAggBCBwQAg&amp;opi=89978449&amp;cd&amp;psig=AOvVaw3VIY4N0tJBjZCVZ3tCpe10&amp;ust=1797834706201000">~1320.92N-s/m</a>. The tire damping is found from the mass, spring constant, and damping ratio of the tire, with equation: </p>
+<p>$$ c_t = 2\zeta \sqrt{mk} $$</p>
+<p>I used a tire damping constant of .02 due to <a href="https://asmedigitalcollection.asme.org/dynamicsystems/article-abstract/113/1/134/394937/The-Influence-of-Tire-Damping-in-Quarter-Car?redirectedFrom=fulltext">accuracy improvements</a> in quarter car models.</p>
+<p>This gives us damping coefficients of:</p>
+<p>$$c_s = 1321 \frac{Ns}{m}$$
+$$c_t = 67.7 \frac{Ns}{m}$$</p>
+<p>Since @Warped is famously from Chicago and the chapter of his video I am focusing on involves him running over what appears to be a standard rubber residential speedbump, I found the <a href="https://www.google.com/url?sa=i&amp;source=web&amp;rct=j&amp;url=https://www.chicago.gov/content/dam/city/depts/dps/ContractAdministration/Specs/2013/Spec101202.pdf&amp;ved=2ahUKEwjS5YzesuGYAxWJY0EAHcqqPbMQzM0VeggIAggBCBgQAg&amp;opi=89978449&amp;cd&amp;psig=AOvVaw2FchBpxrpV3WhL3nl6En7C&amp;ust=1797835890267000">City of Chicago Speedbump Specifications</a>, which cap residential speed bump thickness at around 3in.</p>
+<p>$$h = .0762m$$</p>
+<h3 id="computer-simulation">Computer Simulation</h3>
+<p>Using the listed parameter values, I first used my state-space model in MATLAB to generate three plots of the car&#39;s response to motion at differing speeds; one at 10mph, one at 60mph, and one at 120mph. In the 10mph graph, we see a behavior of the model which will become relevant in our parameter sweeps; the &#39;direct-following&#39; phase of the car/speed bump interaction, since the deflection is measured relative to the ground, displays to a &quot;higher response&quot; than the quicker speeds.</p>
+<p><img src="deflection_v_bumplow.jpg" alt="low speed deflection">
+<img src="deflection_v_bumpmed.jpg" alt="medium speed deflection">
+<img src="deflection_v_bumphigh.jpg" alt="high speed deflection"></p>
+<p>As expected, there is a gentle following with a slight overshoot at low speeds, a violent downwards deflection at medium speeds (this is what causes the bottoming out seen in the previously mentioned @Warped video at <a href="https://www.youtube.com/watch?v=1lV-2gGIYmw">2:08</a>), and a lower downwards deflection at high speeds. </p>
+<p>I performed a sweep of the maximum suspension response (excluding following response, which appears to be larger due to the car being <em>technically</em> further from the ground, but is not as relevant because it does not cause subframe or suspension damage) and wrote a script to find at what speed the response decreases 10% from peak response. I used smoothdata() to mark the maximum response and 10% decrease because the original simulation data has jagged edges, potentially due to balancing and opposing wave behavior.</p>
+<p><img src="speed_v_response.jpg" alt="speed parameter sweep"></p>
+<p>The ten percent reduction at ~90mph is rea</p>
