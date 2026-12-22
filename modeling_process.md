@@ -22,9 +22,9 @@ While writing this model, I vaugely assumed a [MacPherson](https://carbuzz.com/m
 
 ![Full quarter car model diagram](system_diagramqea3final.png)
 
-To derive my governing equations, I broke the wheel suspension assembly down into two coupled mass-spring-dampers. The tire mass-spring-damper is forced by the speed bump, represented by a sinusoidal y(t). The suspension mass-spring-damper responds to the motion of the tire mass-spring-damper relative to the road.
+To derive my governing equations, I broke the wheel suspension assembly down into two coupled mass-spring-dampers. The tire assembly mass-spring-damper is forced by the speed bump, represented by a sinusoidal y(t). The suspension mass-spring-damper responds to the motion of the tire mass-spring-damper relative to the road.
 
-![Full quarter car free body diagram](https://github.com/elldabelle1/speedbump_survival/blob/254f489431f4e23ee4d54e189886ea2fb9f59506/quarter_car_freebody.png)
+![Full quarter car free body diagram](quarter_car_freebody.png)
 
 After creating a free body diagram of the system forces, I used Newton's Second Law (F = ma) to arrange the forces on the sprung mass (the car) and the unsprung mass (the tire) into two coupled second order ODEs.
 
@@ -87,19 +87,20 @@ This system does not include feed-forward, so the feed-forward matrix D = 0.
 
 ## Simulation
 
+### Set-up & Parameters
 
 In the interest of not breaking traffic laws, I neglected to use my own car for simulation validation. I instead had to settle for watching someone else break traffic laws. An automotive channel on YouTube called @Warped, takes slow-motion videos in which he goes over different kinds of speed bumps at slower and faster speeds in a beat-up car; to roughly validate the results of my model, I found the model of the car that he uses in his videos, estimated the masses and spring constants of his car, tires, and suspension, and plugged the specs into my own model. In his videos, I could see that his suspension deflection had significantly reduced at ~80mph, which I expected to hold true for my model. I used [this video](https://www.youtube.com/watch?v=1lV-2gGIYmw) as reference, specifically the chapter about "Testing suspension killers."
 
 From the general brand of his car (Mercedez-Benz), the shape of the car, and a tire pressure guide briefly flashed in one of his videos, I pinpointed his model as a [2001 Mercedez-Benz E320](https://www.carspecs.us/cars/2001/mercedes-benz/e320/10228#make=mercedes-benz&year=2000-20260). This car does not have active suspension and is in possession of a linear suspension system, so my model by specs should work for it fine.
 
-![E32P W210 suspension diagram](https://github.com/elldabelle1/speedbump_survival/blob/254f489431f4e23ee4d54e189886ea2fb9f59506/2001mercedesbenze320_frontsuspension.png)
+![E32P W210 suspension diagram](2001mercedesbenze320_frontsuspension.png)
 
-This car has a curb weight of 3,823 lbs. The doors on his car have been removed, which subtracts [~27kg per door](https://usedparts.mercedes-benz.com/en/Part-type/Body-and-detachable-parts/Doors/Rear-right-door/Right-rear-door-oxid-464.html). This gives us a car weight of 1626kg, including all tires. The tires for a standard E320 are [215/55R16](https://www.wheel-size.com/size/mercedes/e-class/2001/#trim-br210-1996-2003-e-320--221-426), making them mid-sized sedan tires likely weighing in at [~11kg](https://www.apollotyres.com/en-in/stories/blogs/tyre-guides/how-much-does-a-tyre-weigh/). The standard E320 rims weigh [~10kg](https://forums.mercedesclub.org.uk/index.php?threads/weight-of-alloy-wheels.56448/), giving us a tire weight of ~21kg.
+This car has a curb weight of 3,823 lbs. The doors on his car have been removed, which subtracts [~27kg per door](https://usedparts.mercedes-benz.com/en/Part-type/Body-and-detachable-parts/Doors/Rear-right-door/Right-rear-door-oxid-464.html). This gives us a car weight of 1626kg, including all tire assemblies. The tires for a standard E320 are [215/55R16](https://www.wheel-size.com/size/mercedes/e-class/2001/#trim-br210-1996-2003-e-320--221-426), making them mid-sized sedan tires likely weighing in at [~11kg](https://www.apollotyres.com/en-in/stories/blogs/tyre-guides/how-much-does-a-tyre-weigh/). The standard E320 rims weigh [~10kg](https://forums.mercedesclub.org.uk/index.php?threads/weight-of-alloy-wheels.56448/), the standard sway bar weighs [~35lbs,](https://www.pelicanparts.com/More_Info/HR72724.htm?pn=HR-72724) (~16kg, divided between two tires 8kg), and the standard control arm weighs [~5kg](https://www.onlineautomotive.co.uk/mercedes-benz/e320/3.2l/steering-and-suspension/wishbones/nk/nk5013338), giving me a tire assembly of 34kg.
 
 With the tire weights and overall weight, we can estimate our overall car mass without tire inclusion. The driver is a reasonably tall adult male of average weight, so I estimated he weighed around 90kg (added to our car mass)
 
-$$ m_s = 1632kg$$
-$$ m_t = 21kg $$
+$$ m_s = 1580kg$$
+$$ m_t = 34kg $$
 
 For the coil spring constant, I used the higher end of a generalized spring constant estimate for midsize sedans, putting it at [~45N/mm](https://www.bestsprings.cn/news/knowledge/spring-constant-of-a-car-suspension-definition-formula-and-selection.html) or ~45,000 N/m. For the tire stiffness I used the vertical stiffness of 215/45R16 (one size smaller than recommended size because more concrete numbers were available) pumped to 200kPa (I assumed a lower tire pressure based on the give visible in the video), [260949N/m](https://www.researchgate.net/publication/335380981_Robust_Optimization_of_Road_Vehicle_Suspension_Considering_the_Variation_of_Tire_Vertical_Stiffness/figures)
 
@@ -120,4 +121,8 @@ $$c_t = 67.7 \frac{Ns}{m}$$
 Since @Warped is famously from Chicago and the chapter of his video I am focusing on involves him running over what appears to be a standard rubber residential speedbump, I found the [City of Chicago Speedbump Specifications](https://www.google.com/url?sa=i&source=web&rct=j&url=https://www.chicago.gov/content/dam/city/depts/dps/ContractAdministration/Specs/2013/Spec101202.pdf&ved=2ahUKEwjS5YzesuGYAxWJY0EAHcqqPbMQzM0VeggIAggBCBgQAg&opi=89978449&cd&psig=AOvVaw2FchBpxrpV3WhL3nl6En7C&ust=1797835890267000), which cap residential speed bump thickness at around 3in.
 
 $$h = .0762m$$
+
+### Computer Simulation
+
+Using the listed parameter values, I first used my state-space model in MATLAB to generate three plots of the car's response to motion at differing speeds; one at 10mph, one at 60mph, and one at 120mph.
 
