@@ -135,7 +135,7 @@ $$h = .0762m$$
 
 ### Computer Simulation
 
-Using the listed parameter values, I first used my state-space model in MATLAB to generate three plots of the car's response to motion at differing speeds; one at 10mph, one at 60mph, and one at 120mph. In the 10mph graph, we will see a behavior of the model which will become relevant in our parameter sweeps; the 'direct-following' phase of the car/speed bump interaction, since the deflection is measured relative to the ground, leads to a "higher response" than the quicker speeds.
+Using the listed parameter values, I first used my state-space model in MATLAB to generate three plots of the car's response to motion at differing speeds; one at 10mph, one at 60mph, and one at 120mph. In the 10mph graph, we will see a behavior of the model which will become relevant in our parameter sweeps; the 'direct-following' phase of the car/speed bump interaction, since the deflection is measured relative to the ground, displays to a "higher response" than the quicker speeds.
 
 
 
