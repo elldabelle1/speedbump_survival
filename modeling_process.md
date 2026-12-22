@@ -141,7 +141,9 @@ Using the listed parameter values, I first used my state-space model in MATLAB t
 ![medium speed deflection](deflection_v_bumpmed.jpg)
 ![high speed deflection](deflection_v_bumphigh.jpg)
 
-As expected, there is a gentle following with a slight overshoot at low speeds, a violent downwards deflection at medium speeds (this is what causes the bottoming out seen in the previously mentioned @Warped video at [2:08](https://www.youtube.com/watch?v=1lV-2gGIYmw)), and a lower downwards deflection at high speeds. I performed a sweep of the maximum suspension response (excluding following response, which appears to be larger due to the car being *technically* further from the ground, but is not as relevant because it does not cause subframe or suspension damage) and wrote a script to find at what speed the response decreases 10% from peak response.
+As expected, there is a gentle following with a slight overshoot at low speeds, a violent downwards deflection at medium speeds (this is what causes the bottoming out seen in the previously mentioned @Warped video at [2:08](https://www.youtube.com/watch?v=1lV-2gGIYmw)), and a lower downwards deflection at high speeds. 
+
+I performed a sweep of the maximum suspension response (excluding following response, which appears to be larger due to the car being *technically* further from the ground, but is not as relevant because it does not cause subframe or suspension damage) and wrote a script to find at what speed the response decreases 10% from peak response. I used smoothdata() to mark the maximum response and 10% decrease because the original simulation data has jagged edges, potentially due to balancing and opposing wave behavior.
 
 ![speed parameter sweep](speed_v_response.jpg)
 
