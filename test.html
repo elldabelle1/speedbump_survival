@@ -2,7 +2,20 @@
 title: test
 layout: page
 ---
+<!DOCTYPE html>
 
+<html>
+  
+<head>
+  
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js">
+  
+</script>
+  
+</head>
+  
+<body>
+  
 <h1 id="modeling-simulation">Modeling &amp; Simulation</h1>
 <p>My model focuses on the change in deflection as a response to changes in car speed and speed bump height. I used a state space simulation of ODEs representing my system in response to a function that encodes speed and speed bump height to create a script that solves the speed at which suspension deflection is reduced by 30%. My model of the tire-suspension system is a quarter car model, commonly used to analyse car suspension systems.</p>
 <h2 id="assumptions">Assumptions</h2>
@@ -95,3 +108,5 @@ $$c_t = 67.7 \frac{Ns}{m}$$</p>
 <p>I performed a sweep of the maximum suspension response (excluding following response, which appears to be larger due to the car being <em>technically</em> further from the ground, but is not as relevant because it does not cause subframe or suspension damage) and wrote a script to find at what speed the response decreases 10% from peak response. I used smoothdata() to mark the maximum response and 10% decrease because the original simulation data has jagged edges, potentially due to balancing and opposing wave behavior.</p>
 <p><img src="speed_v_response.jpg" alt="speed parameter sweep"></p>
 <p>The ten percent reduction at ~90mph is rea</p>
+</body>
+</html>
