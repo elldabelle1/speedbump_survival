@@ -22,18 +22,20 @@ While writing this model, I vaugely assumed a [MacPherson](https://carbuzz.com/m
 
 ![Full quarter car model diagram](system_diagramqea3final.png)
 
-To derive my governing equations, I broke the wheel suspension assembly down into two coupled mass-spring-dampers. The tire assembly mass-spring-damper is forced by the speed bump, represented by a sinusoidal y(t). The suspension mass-spring-damper responds to the motion of the tire mass-spring-damper relative to the road.
+To derive my governing equations, I broke the wheel suspension assembly down into two coupled mass-spring-dampers. The tire assembly mass-spring-damper, with the spring and damper representing the elastic reaction of the tire tread, is forced by the speed bump, represented by a sinusoidal impulse y(t). The suspension mass-spring-damper, with the spring and damper representing the 'shock' illustrated in the MacPherson example, responds to the motion of the tire mass-spring-damper relative to the road.
 
 ![Full quarter car free body diagram](quarter_car_freebody.png)
 
 After creating a free body diagram of the system forces, I used Newton's Second Law (F = ma) to arrange the forces on the sprung mass (the car) and the unsprung mass (the tire) into two coupled second order ODEs.
 
-<div>
 $$ m_s\ddot{x}_s = -k_s(x_s - x_t) - c_s(\dot{x}_s - \dot{x}_t) $$
 $$ m_u\ddot{x}_t = -k_t(x_t - y(t)) - c_t(\dot{x}_s - \dot{y}(t)) - (-k_s(x_s - x_t) - c_s(\dot{x}_s - \dot{x}_t)) $$ 
-</div>
 
-The speedbump representation is a sine wave of the form:
+The forces are derived from equations for the known component forces- spring force and damping force are spring constant times displacement and damping constant times velocity difference respectively. The spring and damping force for the unsprung mass are based on the motion and position of y(t), while the spring and damping force of the sprung mass are based on the motion and position of the unsprung mass. Self-weight and resting length of the springs and masses can be neglected because they could potentially be replaced by an offset to the function's raw output. 
+
+The forces of the sprung weight affect the unsprung weight and not vice versa because the tire spring does not directly act on the sprung mass, while the suspension spring does directly act on the unsprung mass. Despite not being an encoded parameter, the motion of the tire affects the motion of the suspension through the coupling in the displacement terms of the damping and spring forces.
+
+The speed bump is encoded a sine wave of the form:
 
 $$ y(t) = Asin( \omega t) $$
 
@@ -43,6 +45,21 @@ The angular velocity is two times pi times the rotational speed, or rotational f
 
 $$ f = \frac{v}{\pi d} $$
 $$ \omega = 2 \pi (\frac{v}{\pi d}) $$
+
+In simulation, the disturbance y(t) is cut off to zero on either side of a single pulse of this function, creating an impulse for the state space simulation of my governing equations to respond to.
+
+In order to better understand my governing equations, I plotted them in the phase plane. First, I converted them to a system of four first order ODEs:
+
+$$ \dot{x}_s = v_s $$
+$$ \dot{v}_s = \frac{1}{m_s}(-k_sx_s + k_sx_t - c_s\dot{x}_s + c_s\dot{x}_t $$
+
+$$ \dot{x}_t = v_t $$
+$$ \dot{v}_t = \frac{1}{m_t}(-k_tx_t + k_ty(t) - c_t\dot{x}_t + c_t\dot{y}(t)) $$
+
+$$ \dot{x}_s = v_s $$
+$$ \dot{x}_t = v_t $$
+$$ \dot{v}_s = \frac{1}{m_s}(-k_sx_s + k_sx_t - c_sv_s + c_sv_t$$
+$$ \dot{v}_t = \frac{1}{m_t}(-k_tx_t + k_ty(t) - c_tv_t + c_t\dot{y}(t)) $$
 
 ### State Space Matrices
 
@@ -147,3 +164,4 @@ I performed a sweep of the maximum suspension response (excluding following resp
 
 ![speed parameter sweep](speed_v_response.jpg)
 
+The ten percent reduction at 90mph is reasonably close to the deflection reduction at 80mph observed in the video, validating the model roughly. Given more time, I would create a setup of my own with more accurately measured speeds, deflections, and car specifications.
