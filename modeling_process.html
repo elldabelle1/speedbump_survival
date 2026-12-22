@@ -17,7 +17,7 @@ layout: page
 <body>
   
 <h1 id="modeling-simulation">Modeling &amp; Simulation</h1>
-<p>My model focuses on the change in deflection as a response to changes in car speed and speed bump height. I used a state space simulation of ODEs representing my system in response to a function that encodes speed and speed bump height to create a script that solves the speed at which suspension deflection is reduced by 30%. My model of the tire-suspension system is a quarter car model, commonly used to analyse car suspension systems.</p>
+<p>My model focuses on the change in deflection as a response to changes in car speed and speed bump height. I used a state space simulation of ODEs representing my system in response to a function that encodes speed and speed bump height to create a script that solves the speed at which suspension deflection is reduced by 10%. My model of the tire-suspension system is a quarter car model, commonly used to analyse car suspension systems.</p>
 <h2 id="assumptions">Assumptions</h2>
 <p>The quarter car model assumes that all suspension and mass is uniform. This is not true in real life- mass is distributed unevenly across the car and the front and back suspension have different orientation and design. It also assumes that the strut (spring and damper assembly) is vertical and directly attached to the wheel. These assumptions are still reasonable because the exact displacement of the car is less important to my model than how the deflection response changes with speed.</p>
 <p>The extrapolation of the model assumes that the inputted strut designs are transferable via the spring response and the vehicle does not use active suspension (computerized suspension response to strut deflection for a smoother ride). This means that this model is unreasonably inaccurate on models of car that have non-linear deflection response, and should only be used for cars that have non-adjusting</p>
@@ -107,6 +107,6 @@ $$c_t = 67.7 \frac{Ns}{m}$$</p>
 <p>As expected, there is a gentle following with a slight overshoot at low speeds, a violent downwards deflection at medium speeds (this is what causes the bottoming out seen in the previously mentioned @Warped video at <a href="https://www.youtube.com/watch?v=1lV-2gGIYmw">2:08</a>), and a lower downwards deflection at high speeds. </p>
 <p>I performed a sweep of the maximum suspension response (excluding following response, which appears to be larger due to the car being <em>technically</em> further from the ground, but is not as relevant because it does not cause subframe or suspension damage) and wrote a script to find at what speed the response decreases 10% from peak response. I used smoothdata() to mark the maximum response and 10% decrease because the original simulation data has jagged edges, potentially due to balancing and opposing wave behavior.</p>
 <p><img src="speed_v_response.jpg" alt="speed parameter sweep"></p>
-<p>The ten percent reduction at ~90mph is rea</p>
+<p>The ten percent reduction at ~90mph is reasonably close to the deflection reduction at 80mph observed in the video, validating the model roughly. Given more time, I would create a setup of my own with more accurately measured speeds, deflections, and car specifications.</p>
 </body>
 </html>
