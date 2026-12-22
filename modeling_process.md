@@ -170,4 +170,4 @@ I performed a sweep of the maximum suspension response (excluding following resp
 
 ![speed parameter sweep](speed_v_response.jpg)
 
-The ten percent reduction at 90mph is reasonably close to the deflection reduction at 80mph observed in the video, validating the model roughly. Given more time, I would create a setup of my own with more accurately measured speeds, deflections, and car specifications.
+The ten percent reduction at ~90mph is reasonably close to the deflection reduction at 80mph observed in the video, validating the model roughly. Given more time, I would create a setup of my own with more accurately measured speeds, deflections, and car specifications.
